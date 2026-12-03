@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergiu Paşca on What We Can Learn from Artificial Brain Organoids _ Mindscape 376 — Reading Companion</title>
+<style>
+:root{ --paper:#F5F4FA; --ink:#201E36; --accent:#5A4B9C; --gold:#B99A2E; --slate:#8B86A6; --radius:18px; }
+*{box-sizing:border-box}
+body{margin:0;background:#F5F4FA;color:#201E36;
+  font:16px/1.75 Georgia,'Times New Roman',serif;}
+body::before,body::after{content:'';position:fixed;z-index:-1;border-radius:50%;pointer-events:none}
+body::before{width:46vw;height:46vw;top:-14vw;right:-10vw;background:radial-gradient(circle,rgba(0,0,0,.05),rgba(0,0,0,0) 68%)}
+body::after{width:40vw;height:40vw;bottom:-16vw;left:-12vw;background:radial-gradient(circle,rgba(0,0,0,.045),rgba(0,0,0,0) 70%)}
+.wrap{max-width:960px;margin:0 auto;padding:38px 26px 60px}
+.hero{display:grid;grid-template-columns:1.55fr .95fr;gap:30px;align-items:start;
+  border-bottom:3px solid #5A4B9C;padding-bottom:26px;margin-bottom:26px}
+.kicker{font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5A4B9C;margin:0 0 8px}
+h1{font:700 34px/1.18 Georgia,serif;margin:0 0 12px;color:#201E36}
+h1 em{font-style:italic;color:#5A4B9C}
+.sub{font-size:17px;margin:0 0 14px;color:#201E36;opacity:.92}
+.tags{margin:0}
+.tag{display:inline-block;font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;color:#201E36;background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.12);
+  border-radius:999px;padding:6px 11px;margin:0 6px 6px 0}
+.glance{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.12);border-radius:18px;padding:18px 20px}
+.glance h2{font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B99A2E;margin:0 0 10px}
+.glance ul{margin:0;padding-left:18px}
+.glance li{margin:6px 0;font-size:14.5px}
+.gfoot{margin:12px 0 0;font-size:13px;font-style:italic;opacity:.8;border-top:1px dashed rgba(0,0,0,.18);padding-top:10px}
+.toc{border:1px solid rgba(0,0,0,.12);border-radius:18px;padding:18px 22px;margin-bottom:34px;background:rgba(255,255,255,.45)}
+.toc h2{font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5A4B9C;margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+.toc a{color:#201E36;text-decoration:none;font-size:15px;display:flex;gap:10px;align-items:baseline;padding:5px 0}
+.toc a:hover{color:#5A4B9C}
+.tn{font:700 12px/1 'Helvetica Neue',Arial,sans-serif;color:#B99A2E;min-width:16px}
+section{margin:0 0 40px;scroll-margin-top:20px}
+.secmark{font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8B86A6;margin:0 0 4px}
+section h2{font:700 25px/1.2 Georgia,serif;margin:0 0 12px;color:#201E36}
+.num{display:inline-block;font:700 14px/1 'Helvetica Neue',Arial,sans-serif;color:#F5F4FA;background:#5A4B9C;
+  border-radius:8px;padding:5px 9px;margin-right:8px;vertical-align:2px}
+.lede{font-size:17.5px;font-style:italic;color:#201E36;border-left:4px solid #B99A2E;padding-left:14px;margin:0 0 16px}
+p.body{margin:0 0 15px}
+p.body b{color:#5A4B9C;font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.pane{border:1px solid rgba(0,0,0,.14);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.6)}
+.pane h3{font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.pane.a h3{color:#5A4B9C} .pane.b h3{color:#B99A2E}
+.pane p{margin:6px 0;font-size:14.5px}
+.chips{margin:18px 0}
+.chip{display:inline-block;font:600 12.5px/1 'Helvetica Neue',Arial,sans-serif;border-radius:999px;padding:8px 13px;margin:0 8px 8px 0}
+.chip.good{background:rgba(0,0,0,.06);color:#5A4B9C;border:1px solid #5A4B9C}
+.chip.bad{background:rgba(0,0,0,.10);color:#201E36;border:1px dashed #8B86A6}
+.steps{counter-reset:s;margin:20px 0;display:grid;gap:10px}
+.steps li{list-style:none;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:12px 16px 12px 52px;position:relative;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;
+  background:#5A4B9C;color:#F5F4FA;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Helvetica Neue',Arial,sans-serif}
+.spectrum{margin:22px 0}
+.bar{height:16px;border-radius:999px;background:linear-gradient(90deg,#5A4B9C,#B99A2E,#8B86A6)}
+.ends{display:flex;justify-content:space-between;font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+.ends .l{color:#5A4B9C} .ends .r{color:#8B86A6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.12);border-radius:18px;padding:16px;text-align:center}
+.stat .n{font:700 26px/1.1 Georgia,serif;color:#5A4B9C;display:block}
+.stat .l{font-size:12.5px;display:block;margin-top:6px;opacity:.85}
+.pull{margin:24px 0;border-left:5px solid #B99A2E;padding:6px 0 6px 20px}
+.pull p{margin:0;font:italic 20px/1.5 Georgia,serif;color:#201E36}
+.pull cite{display:block;font:600 12px/1.6 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8B86A6;margin-top:8px}
+.rules{display:grid;gap:12px;margin:20px 0}
+.rule{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.12);border-left:5px solid #5A4B9C;border-radius:12px;padding:12px 16px;font-size:15px}
+.note{margin:18px 0;font-size:14.5px;color:#201E36;background:rgba(0,0,0,.04);border-radius:12px;padding:12px 16px}
+.note b{color:#B99A2E}
+.keyrow{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0;font-size:14.5px}
+.keyrow dt{font:600 13px/1.6 'Helvetica Neue',Arial,sans-serif;color:#5A4B9C}
+table.refs{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+table.refs th,table.refs td{border:1px solid rgba(0,0,0,.14);padding:8px 10px;text-align:left}
+table.refs th{background:rgba(0,0,0,.05);font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8B86A6}
+table.refs caption{caption-side:bottom;font-size:12.5px;font-style:italic;padding-top:6px;opacity:.8}
+.closing{margin:44px 0 26px;background:#5A4B9C;color:#F5F4FA;border-radius:18px;padding:30px 30px 26px}
+.closing blockquote{margin:0;font:italic 25px/1.4 Georgia,serif}
+.closing cite{display:block;margin-top:12px;font:600 12px/1.6 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F5F4FA;opacity:.85}
+.ask{text-align:center;border:1px dashed #8B86A6;border-radius:18px;padding:20px 22px;margin:0 0 34px;font-size:16.5px;color:#201E36}
+.about{background:rgba(255,255,255,.5);border:1px solid rgba(0,0,0,.12);border-radius:18px;padding:20px 22px;margin-bottom:28px}
+.about h2{font:600 12px/1.4 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8B86A6;margin:0 0 10px}
+.about p{margin:0 0 10px;font-size:14.5px}
+footer{margin-top:20px;border-top:3px solid #5A4B9C;padding-top:16px;font-size:14px}
+footer b{display:block;font-size:15.5px;color:#201E36;margin-bottom:4px}
+footer span{opacity:.8}
+.figure{margin:26px 0 6px;padding:20px 20px 12px;border:1px solid rgba(0,0,0,.12);border-radius:18px;background:rgba(255,255,255,.6)}
+.figure .dgm{display:block;width:100%;height:auto}
+.dgm{font-family:'Helvetica Neue',Arial,sans-serif}
+.dgm text{font-family:'Helvetica Neue',Arial,sans-serif}
+.figcap{margin:12px 2px 0;font:italic 13.5px/1.55 Georgia,'Times New Roman',serif;color:#201E36;opacity:.82}
+@media(max-width:720px){.hero,.pair,.stats,.toc ol{grid-template-columns:1fr}}
+/* Type B2: centred, airy, continuum-led */
+.wrap{max-width:860px}
+.hero{grid-template-columns:1fr;text-align:center}
+h1{font-size:36px}
+.kicker{letter-spacing:.22em}
+.glance{text-align:left;max-width:660px;margin:0 auto}
+.toc ol{grid-template-columns:1fr}
+.num{background:transparent;color:#5A4B9C;border:2px solid #5A4B9C;border-radius:50%;min-width:30px;text-align:center;padding:5px 0}
+section h2{border-bottom:2px solid rgba(0,0,0,.10);padding-bottom:8px}
+.lede{border-left:0;border-top:3px double #B99A2E;border-bottom:3px double #B99A2E;padding:12px 0;font-size:18.5px}
+.closing{background:linear-gradient(135deg,#5A4B9C,#8B86A6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="lead">
+<a class="video-link" data-youtube-video="frWSfCy0oi8" href="https://www.youtube.com/watch?v=frWSfCy0oi8" target="_blank" rel="noopener" style="display:inline-block;margin:0 0 16px"><img src="https://img.youtube.com/vi/frWSfCy0oi8/0.jpg" alt="Watch the source video on YouTube" style="display:block;width:320px;max-width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)"><span style="display:inline-block;margin-top:6px;font-size:13px">Watch the video on YouTube &nearr;</span></a>
+    <p class="kicker">Reading companion &middot; brain organoids</p>
+    <h1>Sergiu Paşca on What We Can Learn from <em>Artificial Brain Organoids</em> _ Mindscape 376</h1>
+    <p class="sub">A laboratory conversation about growing human brain tissue outside the body: what the models can and cannot show, how a rare disease produced a possible drug, and where the ethical lines are being drawn while the work is still in progress.</p>
+    <p class="tags"><span class="tag">Neuroscience</span><span class="tag">Organoids</span><span class="tag">Disease</span><span class="tag">Ethics</span></p>
+  </div>
+  <aside class="glance">
+    <h2>At a glance</h2>
+    <ul><li>The brain holds <b>close to 2,000 cell types</b>, and that diversity is the difficulty.</li><li>Reprogrammed skin cells become neurons, and suspended in three dimensions they become <b>completely fused</b> assemblies.</li><li>Grafted into a rat, human tissue grows to about <b>a third of a rat hemisphere</b> and starts receiving input.</li><li>Understanding, he suggests, means enough <b>predictive ability</b> to design a drug that works.</li></ul>
+    <p class="gfoot">Source: one long podcast conversation with a practising neuroscientist.</p>
+  </aside>
+</header>
+<nav class="toc">
+  <h2>What&#39;s inside</h2>
+  <ol><li><a href="#s1"><span class="tn">1</span> More than neurons</a></li><li><a href="#s2"><span class="tn">2</span> The most complex organ we have</a></li><li><a href="#s3"><span class="tn">3</span> Why the brain stayed mysterious</a></li><li><a href="#s4"><span class="tn">4</span> Parts, not a brain</a></li><li><a href="#s5"><span class="tn">5</span> Parts that do something</a></li><li><a href="#s6"><span class="tn">6</span> They keep time</a></li><li><a href="#s7"><span class="tn">7</span> One letter, and a drug</a></li><li><a href="#s8"><span class="tn">8</span> What would count as understanding</a></li><li><a href="#s9"><span class="tn">9</span> How far to go</a></li><li><a href="#s10"><span class="tn">10</span> A programme, or a scatter of projects?</a></li></ol>
+</nav>
+<section id="s1">
+<p class="secmark">Opening</p>
+<h2><span class="num">1</span> More than neurons</h2>
+<p class="lede">The host sets up the conversation with a thought experiment about replacing neurons one by one with machines.</p>
+<p class="body">The experiment asks what happens if a single neuron is swapped for a device that behaves exactly like it: does the brain stay the same, and is it still the same person? Then the count is raised — two neurons, or all 86 billion — and the question becomes where the change would actually begin.</p>
+<p class="body">The point of telling it, he says, is that it <b>reminds us that there's also more than neurons</b>. The neurons are embedded in a matrix, surrounded by cells that are not neurons, and sitting in a body.</p>
+<p class="body">Today's guest does not take brains apart. He <b>does the inverse of that</b>: he starts from a single cell, takes it back to an unspecialised state, and coaxes it into becoming a neuron, then lets a great many of them hook up into what are called <b>neurons that communicate just like they do in a brain</b>. Different regions of the nervous system can be grown separately and then introduced to each other, which is what makes the models useful.</p>
+</section>
+<section id="s2">
+<p class="secmark">The map</p>
+<h2><span class="num">2</span> The most complex organ we have</h2>
+<p class="lede">Before any of the engineering, the guest describes what makes the brain hard to work with in the first place.</p>
+<p class="body"><b>The brain is probably the most complex organ that we have</b>, and not only because of its size: close to 86 billion neurons, and most likely as many supporting cells. Where an organ such as the liver might contain 50 to 100 cell types, the brain has <b>close to 2,000 cell types</b>, and the greater part of that diversity is in the neurons themselves.</p>
+<p class="body">That diversity is not neatly distributed. Newer methods of profiling single cells have shown enormous variety both between brain regions and within a single one. And there is a further complication: <b>almost every single cell has been born somewhere else</b>. Because the chemical signals needed to specify a cell type would confuse neighbouring cells, the cells are made in niches, and then most of them migrate. The inhibitory neurons of the cortex are the clearest case — most of them are not born in the cortex at all but deep in the forebrain, from where they travel for inches in the middle of gestation before settling into place.</p>
+<p class="body">The reason it works, in his account, is not a blueprint. <b>The cells are coming with the instructions</b>, and evolution has selected the process well enough that <b>the brain is built very reliably</b> by building itself. The mechanism he proposes is a staged unfolding: cells are generated, they interact, and the interactions reveal the next set of instructions, <b>this program of assembly of the brain</b> running its course until the adult organ is there.</p>
+<figure class="figure">
+<svg class="dgm" viewBox="0 0 880 262" role="img">
+<rect x="36" y="36" width="380" height="160" rx="16" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="60" y="68" font-size="13" font-weight="700" letter-spacing="1" fill="var(--accent)">THE HUMAN BRAIN</text>
+<text x="60" y="100" font-size="12" fill="var(--ink)" fill-opacity="0.9">close to 86 billion neurons</text>
+<text x="60" y="122" font-size="12" fill="var(--ink)" fill-opacity="0.9">most likely as many supporting cells</text>
+<text x="60" y="144" font-size="12" fill="var(--ink)" fill-opacity="0.9">built reliably, every single time</text>
+<text x="60" y="170" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.78">the most complex organ we have</text>
+<rect x="464" y="36" width="380" height="160" rx="16" fill="var(--slate)" fill-opacity="0.14" stroke="var(--slate)" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="488" y="68" font-size="13" font-weight="700" letter-spacing="1" fill="var(--ink)" fill-opacity="0.8">HOW MANY CELL TYPES</text>
+<rect x="488" y="92" width="300" height="24" rx="6" fill="var(--accent)" fill-opacity="0.45"/>
+<text x="796" y="109" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" fill-opacity="0.85">close to 2,000 in the brain</text>
+<rect x="488" y="140" width="60" height="24" rx="6" fill="var(--slate)" fill-opacity="0.7"/>
+<text x="560" y="157" font-size="11.5" fill="var(--ink)" fill-opacity="0.85">50 to 100 in the liver</text>
+<text x="488" y="184" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.78">measured with single cell profiling</text>
+<text x="440" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">the diversity is the reason the brain is so hard to study</text>
+</svg>
+<figcaption class="figcap">The scale of the problem, as the guest lays it out: a brain of tens of billions of cells and something close to two thousand cell types, which is why a liver and a cortex cannot be attacked with the same methods.</figcaption>
+</figure>
+</section>
+<section id="s3">
+<p class="secmark">The problem</p>
+<h2><span class="num">3</span> Why the brain stayed mysterious</h2>
+<p class="lede">The guest explains what drove him into the field, and it began with a comparison he found humiliating.</p>
+<p class="body">Training in medicine, he watched oncology start to cure patients — including children — and then arrived in psychiatry, where nobody was being cured and where the molecular revolution that had transformed almost every other branch of medicine had barely arrived. He calls it oncology envy, and says he believes it was deserved.</p>
+<p class="body">His diagnosis of the cause is blunt: <b>the human brain is inaccessible</b>, and he means <b>at the molecular cellular level</b>. Cancer can be biopsied and experimented on outside the body; a brain cannot be treated that way. Animal models and imaging fill part of the gap, but neither lets you manipulate human tissue.</p>
+<p class="body">What changed the situation was a paper published about twenty years ago showing that it was possible to take ordinary skin cells and <b>turn them back in time to become stem cells</b>, an achievement that won a Nobel Prize a few years later. In his account the immediate thought was combinatorial: take cells from any patient, return them to an unspecialised state, guide them into neurons, and study the biology of the condition. The catch he notes is that this is not a natural process. Development is a one-way street, and to reverse it you deliberately confuse the cell so that it <b>goes back in time</b> and becomes capable of becoming anything again.</p>
+</section>
+<section id="s4">
+<p class="secmark">The build</p>
+<h2><span class="num">4</span> Parts, not a brain</h2>
+<p class="lede">The practical part of the conversation describes how the tissue is actually made, and how quickly the cells take over the job.</p>
+<p class="body">Making neurons, he says, turned out to be much easier than he expected: from an unspecialised cell it is <b>very easy to make a neuron</b>, because once the factors that hold the cell in its stem-like state are removed, <b>by default they make neurons</b>. Cells also behave in a dish rather like they do in the brain, which creates the first serious problem — to reach the equivalent of mid-gestation you have to keep a culture for four or five months, and in a flat dish <b>at one point they detach and they would die</b>.</p>
+<p class="body">The solution was to stop letting the cells attach at all and grow them in three dimensions, work that first appeared in a Japanese laboratory and produced what the field ended up calling an organoid — a word he is not fond of, since it suggests an organ and it is not one. Suspended rather than spread out, <b>human cells will develop at a very similar pace in a dish</b> as they do in the body, and cultures can be kept for months and even years.</p>
+<div class="rules"><div class="rule"><b>Rewrite the cells.</b> Skin cells are taken back to an unspecialised state and coaxed into neurons.</div><div class="rule"><b>Build in three dimensions.</b> Flat cultures detach too early; kept suspended, the tissue survives for months and years.</div><div class="rule"><b>Put different regions together.</b> Separately made parts fuse, and the cells sort out the wiring themselves.</div><div class="rule"><b>Give it a body when it matters.</b> A graft in an animal gets a blood supply, and reaches a size the dish cannot give it.</div></div>
+<p class="body">Two such clusters can then be put next to each other, and within a day they are <b>completely fused</b>. What follows is the result he keeps returning to: nobody has to teach the cells where to go. Inhibitory neurons reach towards the excitatory tissue and begin jumping in a stereotyped way until they arrive, and the same thing happens when the parts are a cortex, a spinal cord and a ball of muscle. The muscle begins contracting on its own, and can be made to contract on command by stimulating the cortex with light or electricity.</p>
+<p class="body">His summary of the whole programme is that <b>you make the parts you put them together</b> and then <b>the cells to a large extent know what to do</b>. The parts are visible to the naked eye — two to three millimetres across, and about a centimetre for the largest, four-part assembly — but he insists that the result is not a brain, and <b>not a miniature version</b> of one. What they resemble is regions of the nervous system, and the choice of which regions to grow is the experimenter's, imposed from outside with a sequence of chemicals. In his words, it is <b>almost like cooking</b>, and <b>we are the organizers</b> where the body would normally supply them.</p>
+<figure class="figure">
+<svg class="dgm" viewBox="0 0 880 306" role="img">
+<rect x="40" y="40" width="200" height="72" rx="14" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="140" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">CORTEX</text>
+<text x="140" y="92" text-anchor="middle" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">excitatory cells</text>
+<text x="255" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="var(--slate)">+</text>
+<rect x="270" y="40" width="200" height="72" rx="14" fill="var(--gold)" fill-opacity="0.14" stroke="var(--gold)" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="370" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--gold)">SPINAL CORD</text>
+<text x="370" y="92" text-anchor="middle" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">motor neurons</text>
+<text x="485" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="var(--slate)">+</text>
+<rect x="500" y="40" width="200" height="72" rx="14" fill="var(--slate)" fill-opacity="0.16" stroke="var(--slate)" stroke-opacity="0.65" stroke-width="1.5"/>
+<text x="600" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" fill-opacity="0.8">MUSCLE</text>
+<text x="600" y="92" text-anchor="middle" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">a ball of human cells</text>
+<line x1="440" y1="120" x2="440" y2="142" stroke="var(--slate)" stroke-opacity="0.8" stroke-width="1.6"/>
+<polygon points="440,156 431,138 449,138" fill="var(--slate)" fill-opacity="0.85"/>
+<rect x="150" y="160" width="580" height="58" rx="14" fill="var(--slate)" fill-opacity="0.12" stroke="var(--slate)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="440" y="186" text-anchor="middle" font-size="12.5" fill="var(--ink)" fill-opacity="0.92">put the parts in one tube, wait twenty four hours, and they fuse</text>
+<text x="440" y="207" text-anchor="middle" font-size="12.5" font-style="italic" fill="var(--ink)" fill-opacity="0.85">from there the cells know what to do</text>
+<text x="440" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">within weeks, the muscle starts contracting on its own</text>
+<text x="440" y="280" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.82">stimulate the cortex with light, and it contracts on command</text>
+</svg>
+<figcaption class="figcap">The assembly the guest describes as almost magical: three separate parts, none of them a brain, placed together and left alone &#8212; and a circuit appears that none of the parts could produce by itself.</figcaption>
+</figure>
+</section>
+<section id="s5">
+<p class="secmark">The circuit</p>
+<h2><span class="num">5</span> Parts that do something</h2>
+<p class="lede">The value of an assembly is that it produces behaviour no single part can produce, and two examples are given.</p>
+<p class="body">The first is a virus. Polio and its relatives cause paralysing encephalitis in children, for which there is no treatment, and the reason the mechanism is still poorly understood is that the relevant viruses do not infect rodents. An assembly that contracts on its own gives the experimenter something to infect: within a couple of days of adding the virus, the contraction simply stops, which he calls <b>a paralysis in a dish</b>. What emerges is that the damage is not always done the way people assume — one of the viruses <b>does not go for neurons</b> but for the supporting cells, which then turn reactive and take their neighbours down with them.</p>
+<p class="body">The second example is pain. The pathway was rebuilt from four parts, in order: sensors in the skin that respond to capsaicin, the spinal cord, the thalamus, and the cortex. It takes about a hundred days to make each part and another hundred for them to connect, and at around two hundred days something unexpected happens — the preparation begins to fire by itself and the activity travels from the sensory end towards the cortex, as though the circuit were rehearsing before any input arrived. Add capsaicin and the signal runs the full chain.</p>
+<p class="body">That matters because the pathway is where certain diseases live: mutations in one sodium channel produce either excessive pain or none at all, both of which are harmful, and patients with the second often do not survive their teenage years. Recreating those mutations in the model makes the whole process studyable.</p>
+<p class="body">He is careful about what the preparation is not. It reproduces the processing of pain, not the experience of it: <b>the perception of pain</b> runs on <b>a different pathway than the sensory processing of pain</b>, as patients with damage in particular cortical regions show when they can report a pinprick and deny that it hurts at all. That separation, he says, is convenient as well as honest, since it lets the sensory machinery be studied without the question of experience coming along with it.</p>
+<figure class="figure">
+<svg class="dgm" viewBox="0 0 880 300" role="img">
+<rect x="40" y="40" width="170" height="56" rx="12" fill="var(--gold)" fill-opacity="0.14" stroke="var(--gold)" stroke-opacity="0.6" stroke-width="1.4"/>
+<text x="125" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--gold)">SKIN</text>
+<text x="125" y="84" text-anchor="middle" font-size="11" fill="var(--ink)" fill-opacity="0.9">pain sensors</text>
+<polygon points="240,68 222,59 222,77" fill="var(--slate)" fill-opacity="0.85"/>
+<rect x="250" y="40" width="170" height="56" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4"/>
+<text x="335" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">SPINAL CORD</text>
+<text x="335" y="84" text-anchor="middle" font-size="11" fill="var(--ink)" fill-opacity="0.9">relay neurons</text>
+<polygon points="450,68 432,59 432,77" fill="var(--slate)" fill-opacity="0.85"/>
+<rect x="460" y="40" width="170" height="56" rx="12" fill="var(--slate)" fill-opacity="0.16" stroke="var(--slate)" stroke-opacity="0.6" stroke-width="1.4"/>
+<text x="545" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" fill-opacity="0.8">THALAMUS</text>
+<text x="545" y="84" text-anchor="middle" font-size="11" fill="var(--ink)" fill-opacity="0.9">the relay in the middle</text>
+<polygon points="660,68 642,59 642,77" fill="var(--slate)" fill-opacity="0.85"/>
+<rect x="670" y="40" width="170" height="56" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4"/>
+<text x="755" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">CORTEX</text>
+<text x="755" y="84" text-anchor="middle" font-size="11" fill="var(--ink)" fill-opacity="0.9">where processing lands</text>
+<text x="200" y="140" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.8">about 100 days to build the parts</text>
+<text x="400" y="140" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.8">100 more to connect</text>
+<text x="640" y="140" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.8">from about day 200, it fires by itself</text>
+<rect x="100" y="156" width="200" height="22" rx="6" fill="var(--gold)" fill-opacity="0.35"/>
+<rect x="300" y="156" width="200" height="22" rx="6" fill="var(--accent)" fill-opacity="0.35"/>
+<rect x="500" y="156" width="280" height="22" rx="6" fill="var(--slate)" fill-opacity="0.45"/>
+<text x="440" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">the circuit prepares itself before any signal ever arrives</text>
+<text x="440" y="242" text-anchor="middle" font-size="12" fill="var(--ink)" fill-opacity="0.9">add capsaicin and the signal travels the whole chain, in a dish</text>
+<text x="440" y="270" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.82">one sodium channel can mean too much pain, or none at all</text>
+</svg>
+<figcaption class="figcap">The pain pathway rebuilt from four parts, including the surprise: long before anything is added to it, the preparation starts firing on its own and sending activity towards the cortex, as if rehearsing for input that has not arrived.</figcaption>
+</figure>
+</section>
+<section id="s6">
+<p class="secmark">The clock</p>
+<h2><span class="num">6</span> They keep time</h2>
+<p class="lede">One of the surprises in this work has nothing to do with disease: the cultures seem to know how long they have been alive.</p>
+<p class="body">Cultures kept for years <b>keep track of time really well</b>. In one result, tissue left in a dish for about nine months switches from a pattern that resembles development before birth to a postnatal one, apparently without any external cue — the medium is not changed, and something in the cells is counting. As he says plainly, <b>we still don't know</b> how.</p>
+<p class="body">What the clock does not fix is maturation. Compared with a neuron in a real brain, one grown in a dish is <b>several times smaller</b>, and <b>they still don't fully activate all the programs of maturation</b>. The hypothesis is that something in the environment of the body is missing.</p>
+<p class="body">So the next step is to put the tissue back into a living system. Tissue placed into the cortex of a newborn immunocompromised rat becomes vascularised — the animal's blood vessels grow into it — and grows until <b>a third of a rat hemisphere</b> is made of human cells. Taken out and compared with the same time point in a dish, <b>the human cells now are much closer to their real size</b>, which confirms that the dish is missing something the body supplies.</p>
+<p class="body">The graft is not a foreign body sitting there. Terminals from the rat's own brain reach into it, mostly from the thalamus, which relays sensory information; placed in the whisker area, the human cells can be recorded while the animal is handled, so that puffing air on the whiskers <b>can actually trigger responses from human neurons</b>. With light-sensitive proteins introduced into the human cells alone, a rat can be taught that pressing for water comes with a flash of light, and afterwards will work for the light. His conclusion is modest and precise: the human cells are not driving behaviour, but they are participating in it.</p>
+</section>
+<section id="s7">
+<p class="secmark">The disease</p>
+<h2><span class="num">7</span> One letter, and a drug</h2>
+<p class="lede">The clearest result in the conversation is the one where all of these methods were pointed at a single rare condition.</p>
+<p class="body">Timothy syndrome is caused by one changed letter in a calcium channel, so that the channel stays open longer and lets more calcium into the cell. The first neurons made from patients with it showed exactly that, and over the following years the mechanism was worked out across dishes, organoids and assemblies. There was no animal model to turn to: <b>there's no animal model of the disease</b> that reproduces it.</p>
+<p class="body">Then came the point he describes as unusual. Once enough detail had accumulated, it became clear <b>what you need to do therapeutically</b>, and the answer was, in his words, self-evident. The channel exists in an early and a late form, and the mutation affects one of them, so the intervention was to force the cell to switch to the later form using a short strand of nucleic acid. In a dish, every defect catalogued over the preceding fifteen years was restored within days.</p>
+<p class="body">The problem was proving it could work in a living system. This is where the rat grafts earned their place: animals carrying the patient's own cells were given the drug, and the effect on human tissue could be watched directly. Neurons that were half the size of controls returned to their proper size within about two weeks. The work has since moved into safety studies in cells, animals and primates, and towards regulatory approval for a first trial, with the families involved throughout. The disease is rare — he estimates twenty to thirty patients alive in the English-speaking world — and he is explicit about why it is worth the effort: it is <b>almost like a Rosetta stone</b>, and if the clinical picture of one disease can be improved then <b>it will prove that we can actually understand</b> at least part of what these conditions are.</p>
+<figure class="figure">
+<svg class="dgm" viewBox="0 0 880 312" role="img">
+<rect x="36" y="40" width="240" height="112" rx="14" fill="var(--slate)" fill-opacity="0.16" stroke="var(--slate)" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="60" y="70" font-size="12.5" font-weight="700" letter-spacing="1" fill="var(--ink)" fill-opacity="0.8">ONE LETTER</text>
+<text x="60" y="98" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">a calcium channel that</text>
+<text x="60" y="118" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">stays open for too long</text>
+<text x="60" y="140" font-size="11" font-style="italic" fill="var(--ink)" fill-opacity="0.78">more calcium gets inside the cell</text>
+<line x1="284" y1="96" x2="306" y2="96" stroke="var(--slate)" stroke-opacity="0.8" stroke-width="1.6"/>
+<polygon points="318,96 300,87 300,105" fill="var(--slate)" fill-opacity="0.85"/>
+<rect x="320" y="40" width="240" height="112" rx="14" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="344" y="70" font-size="12.5" font-weight="700" letter-spacing="1" fill="var(--accent)">FIFTEEN YEARS</text>
+<text x="344" y="98" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">of dishes, organoids and</text>
+<text x="344" y="118" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">assemblies, and no animal model</text>
+<text x="344" y="140" font-size="11" font-style="italic" fill="var(--ink)" fill-opacity="0.78">then the answer became obvious</text>
+<line x1="568" y1="96" x2="590" y2="96" stroke="var(--slate)" stroke-opacity="0.8" stroke-width="1.6"/>
+<polygon points="602,96 584,87 584,105" fill="var(--slate)" fill-opacity="0.85"/>
+<rect x="604" y="40" width="240" height="112" rx="14" fill="var(--gold)" fill-opacity="0.14" stroke="var(--gold)" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="628" y="70" font-size="12.5" font-weight="700" letter-spacing="1" fill="var(--gold)">THE SWITCH</text>
+<text x="628" y="98" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">force the channel to become</text>
+<text x="628" y="118" font-size="11.5" fill="var(--ink)" fill-opacity="0.9">its later, unaffected form</text>
+<text x="628" y="140" font-size="11" font-style="italic" fill="var(--ink)" fill-opacity="0.78">with a short piece of nucleic acid</text>
+<rect x="120" y="176" width="640" height="76" rx="14" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="1.5"/>
+<text x="440" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">in a dish, every defect catalogued over the years was restored within days</text>
+<text x="440" y="230" text-anchor="middle" font-size="12" fill="var(--ink)" fill-opacity="0.9">in a rat carrying human cells, neurons at half size were back to normal within two weeks</text>
+<text x="440" y="286" text-anchor="middle" font-size="12" font-style="italic" fill="var(--ink)" fill-opacity="0.85">safety studies, regulators, and a first trial for a disease with about thirty patients alive</text>
+</svg>
+<figcaption class="figcap">One thread of the conversation, followed end to end: a single-letter mutation, fifteen years of models outside the human body, and a candidate drug that had to be tested in an animal carrying the patient&#8217;s own cells.</figcaption>
+</figure>
+</section>
+<section id="s8">
+<p class="secmark">The measure</p>
+<h2><span class="num">8</span> What would count as understanding</h2>
+<p class="lede">The conversation briefly becomes a question about the standard of explanation in neuroscience.</p>
+<p class="body">Asked what it would mean to understand these conditions, the guest answers behaviourally rather than philosophically. For most psychiatric disorders there is no structural signature to find in the tissue: most patients do not show a missing or surplus cell type, so the biology has to lie in how cells interact. He returns to the same refrain about the field: <b>all psychiatric disorders are behaviorally defined</b>, and <b>we don't have biomarkers</b>, which means a circuit-level or behavioural readout is needed before any treatment can be trusted.</p>
+<p class="body">His working definition of understanding is equally practical: <b>predictive ability</b>, or enough of it to <b>predict a drug that would probably work in patients</b>. He notes that he now filters almost everything through that standard.</p>
+<p class="body">The same logic shapes what he expects from cell replacement. Dopaminergic neurons grown in suspension and transplanted into the brain have produced encouraging and apparently safe results in Parkinson's disease, which he describes as a rare case where the target is a single cell type in a defined place. For organs, the harder problems are architectural and immunological: most therapies are made from one donor and given off the shelf, which means suppressing the immune system or encapsulating the cells, and making a person's own cells on demand is still slow and very expensive.</p>
+</section>
+<section id="s9">
+<p class="secmark">The limits</p>
+<h2><span class="num">9</span> How far to go</h2>
+<p class="lede">The last part of the conversation is about the part of the work that has no obvious protocol.</p>
+<p class="body">He says he expected to spend his time on trials and translation, and instead finds himself spending a great deal of it on ethics and law, which he turns out to enjoy. The concerns begin at the source: human cells come from human beings, and have to be collected, consented and shared properly. Then there are the animals that receive the tissue, and their welfare. And then the question he cannot answer alone — whether any of these preparations produce <b>emerging properties</b> that would make them worryingly close to human.</p>
+<p class="body">On the in vitro side he is reassuring and specific: the preparations are complex circuitry, but <b>very far away from being very complex</b>, and from anything that would raise those questions. Putting human tissue into an animal is another level altogether, and it is treated as such, with outside scrutiny following the experiments as they happen rather than at the end.</p>
+<div class="note"><b>Three layers of ethics, not one.</b> The cells themselves &#8212; how they are collected, consented to and shared between laboratories; the animals that receive them, and their welfare; and the emerging properties, the question of how close any of this comes to being human. The discussions, the guest says, have to run alongside the experiments rather than after them.</div>
+<p class="body">The model he points to is a meeting held at Asilomar, the same place where the first discussions of recombinant DNA took place fifty years earlier, and deliberately broader than the field: ethicists, legal scholars, philosophers, cognitive neuroscientists, patient advocates and journalists. What he draws from it is that the person running the experiment should not be the person deciding when to stop, and that a standing, international effort is needed to watch the science as it develops. He also insists on the other side of the ledger: there are families who feel <b>the moral impetus</b> to keep going while a treatment may be within reach, and he puts the tension plainly as a question of how far the work has to go in order to help. The important thing, as he says, is that even how the work is described is part of the problem, since <b>i should not be deciding when i should stop</b> doing it.</p>
+</section>
+<section id="s10">
+<p class="secmark">Our reading</p>
+<h2><span class="num">10</span> A programme, or a scatter of projects?</h2>
+<p class="lede">A reader asked whether all of this adds up to a clear direction, or to a laboratory following whatever its techniques happen to make possible. The conversation answers that better than any outside summary: the destination was fixed early, and nearly every method was improvised on the way.</p>
+<p class="body">The destination appears at the very start, before any of the technology. His reason for working on the brain is that <b>the human brain is inaccessible</b> — and by that he means unreachable at the <b>molecular cellular level</b>, the way a tumour once was before it could be biopsied and manipulated. If living human tissue cannot be sampled, the only way to study a human brain disease is to rebuild the tissue, and that one premise accounts for almost everything that follows.</p>
+<p class="body">The methods, by contrast, were not planned. He says plainly that he <b>never liked building tools</b> and expected the work to be easy, and that each answer exposed only the next problem: the cells had to be moved into three dimensions, then they had to be introduced to one another, and then the assemblies had to be put into animals. He describes the whole sequence as a journey in which the group was <b>always with an eye on modeling disease</b>. A fixed destination with an improvised route is not drift — but it is not a blueprint either.</p>
+<p class="body">The separate projects read like a portfolio until they are put beside that gap. Polio is taken up because the relevant viruses do not infect rodents; pain is rebuilt because mutations in a single channel produce opposite failures; cell replacement is pursued for Parkinson's disease because there the target is one cell type in a defined place. Timothy syndrome becomes the test case, and he says outright that <b>there's no animal model of the disease</b> — exactly the vacancy the platform was built to fill.</p>
+<p class="body">What turns a habit of building into a direction is the standard he commits to. Understanding, on his working definition, is enough <b>predictive ability</b> to <b>predict a drug that would probably work in patients</b>. He holds his own field to that bar and finds it short, which is why twenty years can be described as <b>still trying to do that</b> without sounding like a confession of failure. The goal is not a theory of the brain; it is a treatment that works.</p>
+<div class="note"><b>What would change this reading.</b> It fails if the coming decade adds no new rung — if the methods stay borrowed, if only one rare condition ever responds, and if the ethical scrutiny turns out to be unable to stop an experiment. His own standard is the test: a model that cannot <b>predict a drug that would probably work in patients</b> is not yet understanding.</div>
+<p class="body">The honest counter-argument is that a fixed destination can always be retrofitted. Every project in this conversation can be narrated as a step towards understanding disease, and the range of subjects — viruses, pain, transplantation, ethics — is wide enough for a reader to describe the laboratory just as fairly as a group of capable people following whichever techniques became available. Reprogramming, three-dimensional culture and gene editing were not invented here, and a programme built on borrowed tools should be judged by what it builds with them.</p>
+<p class="body">His own success condition settles it. If a single rare condition can be understood well enough to be improved, something has been proved that no amount of description could prove: that the system can be understood rather than merely imitated. That is why Timothy syndrome matters out of proportion to its patient numbers — he calls it, carefully, <b>almost like a Rosetta stone</b> rather than a cure for rare disease. On that reading the answer to the question is: yes, there is a path, in the sense of a fixed destination and an improvised route, held together by one condition — that whatever is built must eventually work in a patient.</p>
+<figure class="figure">
+<svg class="dgm" viewBox="0 0 880 416" role="img">
+<text x="440" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">One direction, five rungs</text>
+<text x="440" y="52" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.78">every stage exists because the stage before it hit a wall</text>
+<rect x="48" y="70" width="300" height="46" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="66" y="98" font-size="12.5" font-weight="700" fill="var(--accent)">Reprogrammed skin cells</text>
+<rect x="404" y="70" width="428" height="46" rx="12" fill="var(--slate)" fill-opacity="0.13" stroke="var(--slate)" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="422" y="98" font-size="12" fill="var(--ink)" fill-opacity="0.88">the tissue cannot be sampled, so it has to be rebuilt</text>
+<rect x="48" y="126" width="300" height="46" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="66" y="154" font-size="12.5" font-weight="700" fill="var(--accent)">Neurons of one chosen region</text>
+<rect x="404" y="126" width="428" height="46" rx="12" fill="var(--slate)" fill-opacity="0.13" stroke="var(--slate)" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="422" y="154" font-size="12" fill="var(--ink)" fill-opacity="0.88">flat cultures detach and die before mid-gestation</text>
+<rect x="48" y="182" width="300" height="46" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="66" y="210" font-size="12.5" font-weight="700" fill="var(--accent)">Regional organoids in 3D</text>
+<rect x="404" y="182" width="428" height="46" rx="12" fill="var(--slate)" fill-opacity="0.13" stroke="var(--slate)" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="422" y="210" font-size="12" fill="var(--ink)" fill-opacity="0.88">a dish never reaches full maturation on its own</text>
+<rect x="48" y="238" width="300" height="46" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="66" y="266" font-size="12.5" font-weight="700" fill="var(--accent)">Assemblies of two regions</text>
+<rect x="404" y="238" width="428" height="46" rx="12" fill="var(--slate)" fill-opacity="0.13" stroke="var(--slate)" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="422" y="266" font-size="12" fill="var(--ink)" fill-opacity="0.88">one region alone produces no circuit behaviour</text>
+<rect x="48" y="294" width="300" height="46" rx="12" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+<text x="66" y="322" font-size="12.5" font-weight="700" fill="var(--accent)">A graft into a living rat</text>
+<rect x="404" y="294" width="428" height="46" rx="12" fill="var(--slate)" fill-opacity="0.13" stroke="var(--slate)" stroke-opacity="0.5" stroke-width="1.2"/>
+<text x="422" y="322" font-size="12" fill="var(--ink)" fill-opacity="0.88">the body supplies what the dish cannot</text>
+<line x1="355" y1="93" x2="384" y2="93" stroke="var(--slate)" stroke-opacity="0.75" stroke-width="1.5"/>
+<polygon points="396,93 383,87 383,99" fill="var(--slate)" fill-opacity="0.85"/>
+<line x1="355" y1="149" x2="384" y2="149" stroke="var(--slate)" stroke-opacity="0.75" stroke-width="1.5"/>
+<polygon points="396,149 383,143 383,155" fill="var(--slate)" fill-opacity="0.85"/>
+<line x1="355" y1="205" x2="384" y2="205" stroke="var(--slate)" stroke-opacity="0.75" stroke-width="1.5"/>
+<polygon points="396,205 383,199 383,211" fill="var(--slate)" fill-opacity="0.85"/>
+<line x1="355" y1="261" x2="384" y2="261" stroke="var(--slate)" stroke-opacity="0.75" stroke-width="1.5"/>
+<polygon points="396,261 383,255 383,267" fill="var(--slate)" fill-opacity="0.85"/>
+<line x1="355" y1="317" x2="384" y2="317" stroke="var(--slate)" stroke-opacity="0.75" stroke-width="1.5"/>
+<polygon points="396,317 383,311 383,323" fill="var(--slate)" fill-opacity="0.85"/>
+<text x="440" y="374" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">fixed destination, improvised route</text>
+<text x="440" y="396" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)" fill-opacity="0.78">the order is described as a journey, not as a blueprint</text>
+</svg>
+<figcaption class="figcap">Our own reading of the conversation, drawn as a ladder: the reason for each method is the problem the previous one left open. Read from the top down it is one question about inaccessible human tissue; read from the bottom up it is a set of tools that had to be invented in sequence.</figcaption>
+</figure>
+</section>
+<div class="closing">
+  <blockquote>We can finally reconstruct many processes in human brain development outside of the body.</blockquote>
+  <cite>on an exciting time for human neuroscience</cite>
+</div>
+<div class="ask">If a model grown from your own cells could predict a treatment, who should decide how far it is allowed to go?</div>
+<aside class="about">
+  <h2>About this page</h2>
+  <p>This is a reading companion, not a transcript. It follows the source in order, tidies the spoken sentences into readable prose, and adds nothing that was not said.</p>
+  <p>The diagrams on this page are a visual summary of the speaker&#39;s own points, drawn from the same phrases.</p>
+<p>Sections 1 to 9 follow the conversation in order. The last section is our own reading rather than a summary: it answers a reader&#39;s question about whether the speaker has a clear direction, and it draws on the laboratory&#39;s published description of its programme alongside the transcript.</p>
+  <p>Designed by TERA AI. Companion Sergiu Paşca on What We Can Learn from Artificial Brain Organoids _ Mindscape 376 in the reading-companion series.</p>
+</aside>
+<footer><b>Sergiu Paşca on What We Can Learn from Artificial Brain Organoids _ Mindscape 376</b><span>Reading Companion &middot; Parts rather than brains — and a rare disease used as a Rosetta stone.</span></footer>
+</div>
+</body>
+</html>
