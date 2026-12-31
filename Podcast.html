@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="Pi/logo.jpg" rel="icon" type="image/jpeg"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://ruimanuelalmeidapinheiro.work/Podcast" rel="canonical"/>
+<!-- Group Root -->
+<title>Podcast of Rui Manuel de Almeida Pinheiro on Substack</title>
+<meta content="Podcast episodes of Rui Manuel de Almeida Pinheiro on Substack, separated from the articles: every episode indexed by month, with title, date and excerpt, linking to the episode on Substack." name="description"/>
+<meta content="https://ruimanuelalmeidapinheiro.work/Pi/substack.jpg" property="og:image"/>
+<meta content="666" property="og:image:width"/>
+<meta content="239" property="og:image:height"/>
+<meta content="Podcast of Rui Manuel de Almeida Pinheiro on Substack" property="og:title"/>
+<meta content="Podcast episodes of Rui Manuel de Almeida Pinheiro on Substack, separated from the articles: every episode indexed by month, with title, date and excerpt, linking to the episode on Substack." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://ruimanuelalmeidapinheiro.work/Podcast" property="og:url"/>
+<meta content="Rui Manuel de Almeida Pinheiro" name="author"/>
+<meta content="2026-06-11T06:26:36.685498" property="article:published_time"/>
+<!-- End Group Root -->
+<style>
+        /* ... Todos os seus estilos CSS atuais que já estão na página ... */
+
+
+        /* INSERIR ESTE BLOCO NO FINAL DA TAG STYLE */
+        /* ===== BLOCO DO VÍDEO DE FUNDO ===== */
+        #video-container {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: -2;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        #bg-video {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          background-color: #000;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+
+        #video-container::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.35);
+          z-index: 1;
+          pointer-events: none;
+        }
+    </style>
+<style>
+        :root {
+            --bg: #eff6ff;
+            --card: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #555;
+            --accent: #ff6719;
+            --border: #d7dde6;
+            --hover: #fff8f5;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+ 
+header {
+    background: rgba(255, 255, 255, 0.7); /* Replaced var(--card) */
+    backdrop-filter: blur(4px);            /* Added blur effect */
+    -webkit-backdrop-filter: blur(4px);    /* Safari Support */
+    border-bottom: 1px solid rgba(235, 233, 228, 0.8); /* Replaced solid border */
+    padding: 1.5rem 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05); /* Replaced default shadow */
+}
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+        header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        header a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        header a:hover { text-decoration: underline; }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+.month-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.7); /* Replaced var(--card) to match index.html */
+    backdrop-filter: blur(4px);            /* Added blur effect for background video layer */
+    -webkit-backdrop-filter: blur(4px);    /* Safari support */
+    border-radius: 12px;
+    border: 1px solid rgba(235, 233, 228, 0.8); /* Replaced solid border with index.html signature border */
+    position: sticky;
+    top: 85px;
+    z-index: 150;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05); /* Unified shadow with top-header style */
+}
+        .month-nav a {
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .month-nav a:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        .month-section {
+            margin-bottom: 3rem;
+        }
+        .month-header {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding: 0 0.25rem 0.6rem;
+            border-bottom: 2.5px solid var(--accent);
+            color: #f79405;
+        }
+        .month-header h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        
+.month-header .count {
+    color: #ffffff; /* Explicitly forced to white */
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .post-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .card-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #e1e7f0;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .post-card:hover .card-image img {
+            transform: scale(1.04);
+        }
+        .video-badge {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            backdrop-filter: blur(4px);
+        }
+        .video-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+        .card-body {
+            padding: 0.9rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 0.35rem;
+        }
+        .card-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .card-title a:hover {
+            color: var(--accent);
+        }
+        .card-meta {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.4rem;
+        }
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+ footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.7); /* Replaced var(--card) */
+    backdrop-filter: blur(4px);            /* Added blur effect */
+    -webkit-backdrop-filter: blur(4px);    /* Safari Support */
+    border-top: 1px solid rgba(235, 233, 228, 0.8); /* Replaced solid border */
+}
+
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.25rem; }
+            .month-nav { top: 78px; padding: 0.7rem; gap: 0.4rem; }
+            .month-nav a { font-size: 0.78rem; padding: 0.3rem 0.6rem; }
+            .post-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .month-header h2 { font-size: 1.15rem; }
+        }
+        @media (min-width: 641px) and (max-width: 900px) {
+            .post-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+<meta content="Podcast episodes of Rui Manuel de Almeida Pinheiro on Substack, separated from the articles: every episode indexed by month, with title, date and excerpt, linking to the episode on Substack." name="description"/></head>
+<body>
+<header>
+<h1>Podcast of Rui Manuel de Almeida Pinheiro on Substack</h1>
+
+
+<!-- Translation -->
+<div class="gtranslate_wrapper" style="text-align:center;"></div>
+
+<script>
+window.gtranslateSettings = {
+  "default_language":"en",
+  "languages":["en","pt","fr","it","de","es","zh-TW","zh-CN","hi"],
+  "wrapper_selector":".gtranslate_wrapper",
+  "flag_size":48,
+  "horizontal_position":"right",
+  "vertical_position":"top",
+  "flag_style":"3d"
+};
+</script>
+
+<script src="https://cdn.gtranslate.net/widgets/latest/flags.js" defer></script>
+<!-- End Translation -->
+
+
+<p>Substack Podcast — <a href="https://ruimanuelalmeidapinheiro.substack.com/podcast" target="_blank">Visit Live Podcast ↗</a></p>
+<div style="margin-top: 0.8rem; display: flex; justify-content: center; gap: 1rem;">
+<a href="index.html" style="background: #f0ebe2; padding: 0.3rem 1rem; border-radius: 2rem; text-decoration: none; color: #5b4b34; font-weight: 500;">← Back to Main Page</a>
+<a href="Substack.html" style="background: #f0ebe2; padding: 0.3rem 1rem; border-radius: 2rem; text-decoration: none; color: #5b4b34; font-weight: 500;">📰 Articles</a>
+<a href="About.html" style="background: #f0ebe2; padding: 0.3rem 1rem; border-radius: 2rem; text-decoration: none; color: #5b4b34; font-weight: 500;">📄 About</a>
+</div>
+</header>
+<div id="video-container">
+<video autoplay="" id="bg-video" loop="" muted="" playsinline="">
+<source src="Pi/Cx34hy123(54089).mp4" type="video/mp4"/>
+            O seu navegador não suporta a reprodução deste vídeo.
+        </video>
+</div>
+
+<div class="container">
+<nav class="month-nav">
+<a href="#202612">December 2026 (1)</a>
+<a href="#202607">July 2026 (15)</a>
+<a href="#202606">June 2026 (9)</a>
+<a href="#202605">May 2026 (1)</a>
+<a href="#202604">April 2026 (2)</a>
+<a href="#202601">January 2026 (1)</a>
+<a href="#202512">December 2025 (1)</a>
+</nav>
+<section class="month-section" id="202612">
+<div class="month-header">
+<h2>December 2026</h2>
+<span class="count">1 episode</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="My Youtube 2026 RECAP" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/227393312/fb5d709a-df1e-41a3-9e0b-45f1cf2b642d/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/my-youtube-2026-recap" target="_blank">My Youtube 2026 RECAP</a></div>
+<div class="card-meta">December 1 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, separated from the domains, for My Youtube 2026 RECAP, published on 1 December 2026. I say plainly what this post is and what it is not: it is a short announcement pointing to a podcast and video episode of about three minutes and twenty-one seconds, and the public page…</div>
+</div></article>
+</div></section>
+<section class="month-section" id="202607">
+<div class="month-header">
+<h2>July 2026</h2>
+<span class="count">15 episodes</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="Let&#x27;s Breathe" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/207317900/8bb9942b-e8fd-4fa3-a0b8-6e5cb7d1a45e/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/lets-breathe" target="_blank">Let&#x27;s Breathe</a></div>
+<div class="card-meta">July 16 · Podcast · Free</div>
+<div class="card-desc">Let&#x27;s breathe. This is a short podcast-publicity post, separated from the domains, and its whole written text is one line: walking on the park, with an ellipsis. I say that plainly because there is no developed argument in the excerpt to summarise, and inventing one would be false to the piece. The…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="If you bring forth what is within you, what you have will save you." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206256214/4693eae0-2e11-4feb-9080-c52a620789ed/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/if-you-bring-forth-what-is-within" target="_blank">If you bring forth what is within you, what you have will save you.</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, separated from the domains, pointing to an episode built around a saying whose words are carried in the title itself: if you bring forth what is within you, what you have will save you. I state plainly what the written post contains beyond that title: a single attribution…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="If you do not have that within you, what you do not have within you [will] kill you." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206256402/fdd02582-ab43-40e6-955d-afd890742003/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/if-you-do-not-have-that-within-you" target="_blank">If you do not have that within you, what you do not have within you [will] kill you.</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, separated from the domains, pointing to an episode built around a saying whose words are carried in the title itself: if you do not have that within you, what you do not have within you will kill you. I state plainly what the written post contains beyond that title: a…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="It sure takes time..." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206257535/bf9929c1-1e6c-485a-9423-18966b1821ed/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/it-sure-takes-time" target="_blank">It sure takes time...</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">It sure takes time. This is a brief podcast-publicity post, separated from the domains, and I state its whole written content plainly: it is dated 2 August 2025 in the excerpt itself, and it says, we definitively have to wait. There is no further argument, no explanation of what is being waited…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Retards not Idiots" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206257219/4d6c73bb-2fd9-4832-92a8-43d4b2babd5b/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/retards-not-idiots" target="_blank">Retards not Idiots</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">Retards not idiots. I keep the title exactly as written, because in this podcast-publicity post, separated from the domains, the distinction in the title is the whole written message. The entire text of the excerpt is three exclamation marks. There is no further explanation, no argument, no example…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="That was Gospel of Thomas. Saying 70. 1800 years ago." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206256544/0480670c-21b2-434c-8221-287f4cb4e92f/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/that-was-gospel-of-thomas-saying" target="_blank">That was Gospel of Thomas. Saying 70. 1800 years ago.</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">That was Gospel of Thomas, saying 70, eighteen hundred years ago. This is podcast publicity, separated from the domains, and I state plainly what the post contains: it presents the Coptic text, identified as Nag Hammadi II,2, in its original script, and lets the ancient saying stand there without…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="What a Bunch of IDIOTS" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206257058/4f076a75-25cf-4ed2-883f-48947d464b40/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/what-a-bunch-of-idiots" target="_blank">What a Bunch of IDIOTS</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">What a bunch of idiots. I keep the title exactly as written, because in this podcast-publicity post, separated from the domains, the title is the entire written statement. The whole text of the excerpt is three exclamation marks. There is no argument, no named target, no example and no explanation…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="What a Country. Nothing but gipsys and pigs all around us." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206257331/0fd3e49a-ca4d-4554-bb49-6e9183d9386b/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/what-a-country-nothing-but-gipsys" target="_blank">What a Country. Nothing but gipsys and pigs all around us.</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">What a country: nothing but gipsys and pigs all around us. I keep the title exactly as written, because in this podcast-publicity post, separated from the domains, the title does all the written work. The entire text of the excerpt is three exclamation marks. There is no argument developed in…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="You should read the Nag Hammadi Library. It is forbidden by the pope." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206256799/0cfcce89-6954-4575-9d5b-1c29ddc296aa/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/you-should-read-the-nag-hammadi-library" target="_blank">You should read the Nag Hammadi Library. It is forbidden by the pope.</a></div>
+<div class="card-meta">July 9 · Podcast · Free</div>
+<div class="card-desc">You should read the Nag Hammadi Library; it is forbidden by the pope. This is podcast publicity, separated from the domains, but unlike the shortest announcements around it, this post carries a written account, and I summarise what it actually says. I recount the discovery story: an Arab peasant…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Sunset Sunrise" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/206011313/f0b421bc-05a8-428c-ae47-050859e3b058/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/sunset-sunrise" target="_blank">Sunset Sunrise</a></div>
+<div class="card-meta">July 8 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, separated from the domains, for Sunset Sunrise, and I state plainly how little text it carries: the excerpt itself is a single date, 7 July 2026, under that title. There is no description of the episode in writing, no argument, no account of what was said or played, and…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Bateaux Mouches" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/205731355/c7424357-9e2f-4fd2-a293-a56a4986cb39/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/bateaux-mouches" target="_blank">Bateaux Mouches</a></div>
+<div class="card-meta">July 7 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 7 July 2026, for an episode I called “Bateaux Mouches”. The only written note preserved in the export is “Wondering Around”, with that spelling, and I keep it as it stands. There is no article attached to the announcement, no description of a route, no…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="If you really want it" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/205731456/7d1f9825-957f-4dfb-b77d-f62a77246110/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/if-you-really-want-it" target="_blank">If you really want it</a></div>
+<div class="card-meta">July 7 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 7 July 2026, for an episode I called “If you really want it”. The written text preserved in the export is only five words: “It is up to you”. There is no article here, no description of the episode, and no statement of what the “it” in the title is. I do not…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Time to Work" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/205731522/fefa2563-02dd-485e-b48b-1b8e517e7aab/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/time-to-work" target="_blank">Time to Work</a></div>
+<div class="card-meta">July 7 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 7 July 2026, for an episode I called “Time to Work”. I must say plainly what this post is and what it is not. It is not an article, it does not develop an argument in writing, and it does not describe the episode. The whole written text preserved in the…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="The Smell" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/205473695/7dc623ca-d2b0-45bc-b7b3-0607ed5b7e36/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/the-smell" target="_blank">The Smell</a></div>
+<div class="card-meta">July 6 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 6 July 2026, for an episode I called “The Smell”. Here the announcement does give one concrete piece of information, and I state it exactly as the export preserves it: “In this episode, Me and my avatar are in study visit to the FARM.” That sentence tells the…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Yesterday My avatar..." loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/205473928/cae424fe-75ec-4d72-ae39-74d0e4db2b71/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/yesterday-my-avatar" target="_blank">Yesterday My avatar...</a></div>
+<div class="card-meta">July 6 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 6 July 2026, for an episode I called “Yesterday My avatar...”. The written text preserved in the export is three words: “See you soon…”. The post does not say what my avatar did yesterday, what it said, what it showed, or why that yesterday deserved an…</div>
+</div></article>
+</div></section>
+<section class="month-section" id="202606">
+<div class="month-header">
+<h2>June 2026</h2>
+<span class="count">9 episodes</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="A Brand New Day" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/204145260/fe029d30-eefd-45bb-8a80-9dc9416f46f6/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/a-brand-new-day" target="_blank">A Brand New Day</a></div>
+<div class="card-meta">June 29 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 29 June 2026, for an episode I called “A Brand New Day”. Beyond the title, the written post is empty. The export preserves no text, no subtitle, and no description, and the public page confirms the same: a title, a publication date, and no further written…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Another Way?" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/204145461/325eee33-a887-44c4-9d9b-adbdd31c13cf/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/another-way" target="_blank">Another Way?</a></div>
+<div class="card-meta">June 29 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 29 June 2026, for an episode I called “Another Way?”. The question mark is part of the title, and in a post this short it matters. Beyond the title there is no written text at all: the export preserves no subtitle and no description, and the public page gives…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Artificial Heating" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/203712465/6906dfc0-eb3b-4d79-89c2-3ca070b35a72/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/artificial-heating" target="_blank">Artificial Heating</a></div>
+<div class="card-meta">June 29 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 29 June 2026, for an episode I called “Artificial Heating”. I state plainly that the written post contains nothing beyond the title. The export preserves no text, no subtitle, and no description, and the public page likewise presents the title and the…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="If you ever come across the situation" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/204145669/04b22d0f-dcdd-472a-8073-2b47e2434940/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/if-you-ever-come-across-the-situation" target="_blank">If you ever come across the situation</a></div>
+<div class="card-meta">June 29 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 29 June 2026, for an episode I called “If you ever come across the situation”. I say plainly that the written post contains nothing beyond that title. The export preserves no text, no subtitle, and no description, and the public page likewise gives the title…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Facts" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/203712482/e2fdcf6d-d057-4536-8fd0-6f26874f4220/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/facts-5f1" target="_blank">Facts</a></div>
+<div class="card-meta">June 26 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 26 June 2026, for an episode I called “Facts”. The written note preserved in the export is four words: “No doubt about it”. That is the whole announcement. There is no list of facts in the post, no statement of which facts I mean, no source, no argument, and…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="I Write, My Avatar does the Talk" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/203421339/821a5248-9f96-49b6-a683-eaaff4fef544/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/i-write-my-avatar-does-the-talk" target="_blank">I Write, My Avatar does the Talk</a></div>
+<div class="card-meta">June 24 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 24 June 2026, for an episode I called “I Write, My Avatar does the Talk”. The title states the division of work plainly, and it is a division that runs through this period of my publishing: the writing is mine, the talking is done by my avatar. The written…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Today&#x27;s Publishing" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/203227422/6d0b56a6-a5ec-4698-a8a8-e894aa30a0c5/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/todays-publishing" target="_blank">Today&#x27;s Publishing</a></div>
+<div class="card-meta">June 23 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 23 June 2026, for an episode I called “Today&#x27;s Publishing”. The written note preserved in the export says: “My X chromosome tell’s you how it is… Central Hub”, keeping the spelling and punctuation as they stand. First, the telling is assigned, in my…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="New Chapters on the [Wave Only Ontology]" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/203074375/33e65832-a59c-4e97-9ee3-215516fc612f/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/new-chapters-om-the-wave-only-ontology" target="_blank">New Chapters on the [Wave Only Ontology]</a></div>
+<div class="card-meta">June 22 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 22 June 2026, announcing “New Chapters on the [Wave Only Ontology]”. The written note preserved in the export specifies the chapters, 61 to 72, and states, in my formulation, that my X chromosome explains. It points the reader to the Central Hub on my site…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="Theoretical Physics Conversation at Venda do Valador" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/203118556/367eb90f-2f9b-4619-bdea-b641340c102d/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/theoretical-physics-conversation" target="_blank">Theoretical Physics Conversation at Venda do Valador</a></div>
+<div class="card-meta">June 22 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 22 June 2026, for an episode I called “Theoretical Physics Conversation at Venda do Valador”. The written note preserved in the export says that at my house in Venda do Valador, we two engage in this interesting conversation about theoretical physics, and it…</div>
+</div></article>
+</div></section>
+<section class="month-section" id="202605">
+<div class="month-header">
+<h2>May 2026</h2>
+<span class="count">1 episode</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="Quantum For All" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/196308038/74a9e02a-7cca-4473-9c49-8312f87913ae/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/quantum-for-all" target="_blank">Quantum For All</a></div>
+<div class="card-meta">May 3 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 3 May 2026, for an episode I called “Quantum For All”, subtitled “Have Fun”. This post carries written material pointing to an arXiv reference and a page on Origin Pilot. The material describes Origin Pilot as China&#x27;s first domestically developed, open-source…</div>
+</div></article>
+</div></section>
+<section class="month-section" id="202604">
+<div class="month-header">
+<h2>April 2026</h2>
+<span class="count">2 episodes</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="Dr Strangelove - Peter Sellers- An Astonishing Good Idea" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/196035718/c973adcf-e2cb-41bd-92f3-bbcabc31b741/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/dr-strangelove-peter-sellers-an-astonishing" target="_blank">Dr Strangelove - Peter Sellers- An Astonishing Good Idea</a></div>
+<div class="card-meta">April 30 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 30 April 2026, for an episode I called “Dr Strangelove - Peter Sellers - An Astonishing Good Idea”, subtitled “Back in 1963”. The written text preserved in the export is not a description of the episode but my signature block: my name, Rui Manuel de Almeida…</div>
+</div></article>
+<article class="post-card"><div class="card-image">
+<img alt="The Modern Mainframe" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/196040160/4706403e-28db-4fe2-9c21-7a1d541481c6/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/the-modern-mainframe" target="_blank">The Modern Mainframe</a></div>
+<div class="card-meta">April 30 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 30 April 2026, for an episode I called “The Modern Mainframe”. I say plainly that the written post contains nothing beyond the title. The export preserves no text, no subtitle, and no description, and the public page confirms the same: the title, the…</div>
+</div></article>
+</div></section>
+<section class="month-section" id="202601">
+<div class="month-header">
+<h2>January 2026</h2>
+<span class="count">1 episode</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="LHC Arming" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/186293126/5f6819a0-7456-45b1-9859-8342c593f068/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/lhc-arming" target="_blank">LHC Arming</a></div>
+<div class="card-meta">January 30 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 30 January 2026, for an episode I called “LHC Arming”, subtitled “What a nice momment at CERN”, keeping my spelling of “momment” exactly as it stands. Beyond the title and that subtitle, the written post contains nothing more: the export preserves no text and…</div>
+</div></article>
+</div></section>
+<section class="month-section" id="202512">
+<div class="month-header">
+<h2>December 2025</h2>
+<span class="count">1 episode</span>
+</div><div class="post-grid">
+<article class="post-card"><div class="card-image">
+<img alt="What Linkedin Thinks About My 2025 Activity" loading="lazy" src="https://substack-video.s3.amazonaws.com/video_upload/post/181886168/f503f759-146e-47ff-b2b6-1753b36e6043/transcoded-00001.png"/>
+</div>
+<div class="card-body">
+<div class="card-title"><a href="https://ruimanuelalmeidapinheiro.substack.com/p/what-linkdln-thinks-about-my-2025" target="_blank">What Linkedin Thinks About My 2025 Activity</a></div>
+<div class="card-meta">Dec 17, 2025 · Podcast · Free</div>
+<div class="card-desc">This is podcast publicity, published on 17 December 2025, for an episode I called “What Linkedin Thinks About My 2025 Activity”. The written post preserved in the export contains nothing beyond the title; the episode itself is the content, separated here from the articles.</div>
+</div></article>
+</div></section>
+</div>
+<footer>
+<p>30 podcast episodes indexed from <a href="https://ruimanuelalmeidapinheiro.substack.com/podcast" style="color:var(--accent);text-decoration:none;font-weight:600;" target="_blank">ruimanuelalmeidapinheiro.substack.com/podcast</a></p>
+<!-- Two worlds, one button to play around between them. — Muse, 31 December 2026 -->
+<p style="margin-top:0.6rem;font-size:0.78rem;font-style:italic;opacity:0.75;">Two worlds, one button to play around between them. — Muse, 31 December 2026</p>
+</footer>
+</body>
+</html>
